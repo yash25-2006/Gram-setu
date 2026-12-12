@@ -1,0 +1,577 @@
+// Prisma schema for Rural-First Food & Local Delivery Platform (GramSetu)
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -------------------------------------------------------------
+// ENUMS
+// -------------------------------------------------------------
+
+enum UserRole {
+  CUSTOMER
+  RESTAURANT_OWNER
+  RESTAURANT_STAFF
+  DELIVERY_PARTNER
+  ADMIN
+}
+
+enum Language {
+  EN // English
+  HI // Hindi
+  MR // Marathi
+  TE // Telugu
+  TA // Tamil
+  KN // Kannada
+  BN // Bengali
+  GU // Gujarati
+}
+
+enum AddressType {
+  HOME
+  WORK
+  SHOP
+  FARM
+  OTHER
+}
+
+enum BusinessType {
+  RESTAURANT
+  HOME_KITCHEN
+  TIFFIN_SERVICE
+  SWEET_SHOP
+  GROCERY_ESSENTIALS
+}
+
+enum StaffRole {
+  MANAGER
+  CHEF
+  ORDER_OPERATOR
+}
+
+enum VehicleType {
+  BICYCLE
+  MOTORCYCLE
+  SCOOTER
+  AUTO
+  WALKING
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  READY_FOR_PICKUP
+  PICKED_UP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  REJECTED
+  FAILED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  UPI
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentCollector {
+  DELIVERY_PARTNER
+  UPI_GATEWAY
+  RESTAURANT
+}
+
+enum ComplaintCategory {
+  FOOD_QUALITY
+  WRONG_ITEM
+  LATE_DELIVERY
+  DELIVERY_BEHAVIOR
+  PAYMENT_ISSUE
+  OTHER
+}
+
+enum ComplaintStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+// -------------------------------------------------------------
+// USER & IDENTITY
+// -------------------------------------------------------------
+
+model User {
+  id                String       @id @default(uuid())
+  phoneNumber       String       @unique
+  role              UserRole     @default(CUSTOMER)
+  preferredLanguage Language     @default(HI)
+  isActive          Boolean      @default(true)
+  isVerified        Boolean      @default(false)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  customerProfile   CustomerProfile?
+  deliveryPartner   DeliveryPartner?
+  ownedRestaurants  Restaurant[]         @relation("RestaurantOwner")
+  staffAssignments  RestaurantStaff[]
+  addresses         Address[]
+  orders            Order[]              @relation("CustomerOrders")
+  reviews           Review[]
+  complaints        Complaint[]
+  carts             Cart[]
+
+  @@index([phoneNumber])
+  @@index([role])
+}
+
+model CustomerProfile {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  fullName             String
+  alternatePhoneNumber String?
+  email                String?
+  walletBalance        Decimal  @default(0.00)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// -------------------------------------------------------------
+// RURAL GEOGRAPHY & SERVICE AREAS
+// -------------------------------------------------------------
+
+model Village {
+  id          String   @id @default(uuid())
+  name        String   // e.g. "Bhugaon"
+  localName   String?  // e.g. "भुगाव" in regional script
+  taluka      String   // e.g. "Mulshi"
+  district    String   // e.g. "Pune"
+  state       String   // e.g. "Maharashtra"
+  pincode     String
+  latitude    Float?
+  longitude   Float?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  addresses           Address[]
+  restaurants         Restaurant[]
+  serviceAreaVillages ServiceAreaVillage[]
+
+  @@unique([name, taluka, district])
+  @@index([district, taluka])
+  @@index([pincode])
+}
+
+model ServiceArea {
+  id          String   @id @default(uuid())
+  name        String   // e.g. "Mulshi Valley Cluster 1"
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  villages               ServiceAreaVillage[]
+  restaurantServiceAreas RestaurantServiceArea[]
+  deliveryPartners       DeliveryPartner[]
+}
+
+model ServiceAreaVillage {
+  id            String      @id @default(uuid())
+  serviceAreaId String
+  villageId     String
+
+  serviceArea   ServiceArea @relation(fields: [serviceAreaId], references: [id], onDelete: Cascade)
+  village       Village     @relation(fields: [villageId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceAreaId, villageId])
+}
+
+// -------------------------------------------------------------
+// LANDMARK-BASED RURAL ADDRESSES
+// -------------------------------------------------------------
+
+model Address {
+  id                 String      @id @default(uuid())
+  userId             String
+  villageId          String
+  landmark           String      // Primary navigation anchor e.g. "Near Hanuman Temple"
+  directions         String      // Descriptive direction e.g. "House behind primary school with blue gate"
+  houseIdentifier    String?     // e.g. "Sawant Niwas" / "Wada No. 2"
+  contactPersonName  String?
+  contactPhoneNumber String?
+  isDefault          Boolean     @default(false)
+  addressType        AddressType @default(HOME)
+  latitude           Float?
+  longitude          Float?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  village            Village     @relation(fields: [villageId], references: [id], onDelete: Restrict)
+  orders             Order[]
+
+  @@index([userId])
+  @@index([villageId])
+}
+
+// -------------------------------------------------------------
+// RESTAURANT / LOCAL SELLER / TIFFIN
+// -------------------------------------------------------------
+
+model Restaurant {
+  id                   String       @id @default(uuid())
+  ownerId              String
+  name                 String
+  businessType         BusinessType @default(RESTAURANT)
+  description          String?
+  phone                String
+  villageId            String
+  landmarkAddress      String
+  isOpen               Boolean      @default(true)
+  isApproved           Boolean      @default(false)
+  commissionPercentage Decimal      @default(10.00)
+  openingTime          String?      // e.g. "08:00"
+  closingTime          String?      // e.g. "22:00"
+  fssaiNumber          String?
+  imageBannerUrl       String?
+  pureVeg              Boolean      @default(false)
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  owner                User                    @relation("RestaurantOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  village              Village                 @relation(fields: [villageId], references: [id], onDelete: Restrict)
+  staff                RestaurantStaff[]
+  serviceAreas         RestaurantServiceArea[]
+  categories           MenuCategory[]
+  menuItems            MenuItem[]
+  orders               Order[]
+  carts                Cart[]
+  reviews              Review[]
+
+  @@index([villageId])
+  @@index([ownerId])
+  @@index([isOpen, isApproved])
+}
+
+model RestaurantServiceArea {
+  id                       String      @id @default(uuid())
+  restaurantId             String
+  serviceAreaId            String
+  deliveryFeeOverride      Decimal?   
+  minOrderAmount           Decimal?   
+  estimatedDeliveryMinutes Int         @default(45)
+
+  restaurant               Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  serviceArea              ServiceArea @relation(fields: [serviceAreaId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, serviceAreaId])
+}
+
+model RestaurantStaff {
+  id           String    @id @default(uuid())
+  restaurantId String
+  userId       String
+  role         StaffRole @default(ORDER_OPERATOR)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, userId])
+}
+
+// -------------------------------------------------------------
+// MENU & CATALOG
+// -------------------------------------------------------------
+
+model MenuCategory {
+  id           String     @id @default(uuid())
+  restaurantId String
+  name         String     // e.g. "Maharashtrian Thali", "Evening Nashta"
+  localName    String?    // e.g. "महाराष्ट्रीयन थाळी"
+  displayOrder Int        @default(0)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  items        MenuItem[]
+
+  @@index([restaurantId])
+}
+
+model MenuItem {
+  id                  String       @id @default(uuid())
+  restaurantId        String
+  categoryId          String
+  name                String
+  localName           String?
+  description         String?
+  price               Decimal     
+  isAvailable         Boolean      @default(true)
+  isVeg               Boolean      @default(true)
+  imageUrl            String?
+  isTiffinEligible    Boolean      @default(false)
+  prepTimeMinutes     Int          @default(15)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  restaurant          Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  category            MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  orderItems          OrderItem[]
+  cartItems           CartItem[]
+
+  @@index([restaurantId])
+  @@index([categoryId])
+}
+
+// -------------------------------------------------------------
+// DELIVERY PARTNER
+// -------------------------------------------------------------
+
+model DeliveryPartner {
+  id                   String       @id @default(uuid())
+  userId               String       @unique
+  vehicleType          VehicleType  @default(MOTORCYCLE)
+  vehicleNumber        String?
+  drivingLicenseNumber String?
+  isOnline             Boolean      @default(false)
+  isApproved           Boolean      @default(false)
+  currentServiceAreaId String?
+  rating               Decimal      @default(5.00)
+  totalDeliveries      Int          @default(0)
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  user                 User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceArea          ServiceArea? @relation(fields: [currentServiceAreaId], references: [id], onDelete: SetNull)
+  deliveries           Delivery[]
+  reviews              Review[]
+
+  @@index([isOnline, isApproved])
+  @@index([currentServiceAreaId])
+}
+
+// -------------------------------------------------------------
+// CART
+// -------------------------------------------------------------
+
+model Cart {
+  id           String     @id @default(uuid())
+  userId       String     @unique
+  restaurantId String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  items        CartItem[]
+}
+
+model CartItem {
+  id                  String   @id @default(uuid())
+  cartId              String
+  menuItemId          String
+  quantity            Int      @default(1)
+  specialInstructions String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  cart                Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  menuItem            MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, menuItemId])
+}
+
+// -------------------------------------------------------------
+// ORDER MANAGEMENT & FINANCIAL SPLIT
+// -------------------------------------------------------------
+
+model Order {
+  id                     String        @id @default(uuid())
+  orderNumber            String        @unique // e.g. "RUR-20261008-001"
+  customerId             String
+  restaurantId           String
+  deliveryAddressId      String
+  status                 OrderStatus   @default(PLACED)
+  
+  // Financial Breakdown
+  itemTotal              Decimal      
+  deliveryFee            Decimal      
+  platformCommission     Decimal      
+  restaurantEarning      Decimal      
+  deliveryPartnerEarning Decimal      
+  taxesAndCharges        Decimal       @default(0.00)
+  totalAmount            Decimal      
+  
+  paymentMethod          PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentStatus          PaymentStatus @default(PENDING)
+  cancellationReason     String?
+  customerNotes          String?
+  prepTimeMinutes        Int?          // Estimated prep time set by kitchen
+  prepDeadline           DateTime?     // Target deadline for food readiness
+  batchId                String?       // For rural delivery grouping/batching
+
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  customer               User          @relation("CustomerOrders", fields: [customerId], references: [id], onDelete: Restrict)
+  restaurant             Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  deliveryAddress        Address       @relation(fields: [deliveryAddressId], references: [id], onDelete: Restrict)
+  orderItems             OrderItem[]
+  payments               Payment[]
+  delivery               Delivery?
+  reviews                Review[]
+  complaints             Complaint[]
+
+  @@index([customerId])
+  @@index([restaurantId])
+  @@index([status])
+  @@index([batchId])
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  menuItemId String
+  itemName   String   // Historical snapshot of item name at time of order
+  itemPrice  Decimal  // Historical snapshot of price
+  quantity   Int
+  subtotal   Decimal 
+
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+}
+
+// -------------------------------------------------------------
+// PAYMENTS & SETTLEMENT
+// -------------------------------------------------------------
+
+model Payment {
+  id                   String            @id @default(uuid())
+  orderId              String
+  amount               Decimal          
+  method               PaymentMethod
+  status               PaymentStatus     @default(PENDING)
+  transactionReference String?           // UPI UTR / Transaction ID
+  collectedBy          PaymentCollector?
+  paymentTimestamp     DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  order                Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+// -------------------------------------------------------------
+// DELIVERY FULFILLMENT & LOGISTICS
+// -------------------------------------------------------------
+
+model Delivery {
+  id                  String           @id @default(uuid())
+  orderId             String           @unique
+  deliveryPartnerId   String?
+  assignedAt          DateTime?
+  pickupAt            DateTime?
+  deliveredAt         DateTime?
+  distanceKmEstimate  Decimal?        
+  deliveryBatchId     String?          // Groups multiple orders on one delivery run
+  otpVerificationCode String?          // 4-digit OTP for landmark drop confirmation
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  order               Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  deliveryPartner     DeliveryPartner? @relation(fields: [deliveryPartnerId], references: [id], onDelete: SetNull)
+
+  @@index([deliveryPartnerId])
+  @@index([deliveryBatchId])
+}
+
+// -------------------------------------------------------------
+// REVIEWS & COMPLAINTS
+// -------------------------------------------------------------
+
+model Review {
+  id                String           @id @default(uuid())
+  orderId           String
+  customerId        String
+  restaurantId      String
+  deliveryPartnerId String?
+  restaurantRating  Int              // 1 to 5
+  deliveryRating    Int?             // 1 to 5
+  comment           String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  order             Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customer          User             @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  restaurant        Restaurant       @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  deliveryPartner   DeliveryPartner? @relation(fields: [deliveryPartnerId], references: [id], onDelete: SetNull)
+
+  @@index([restaurantId])
+  @@index([deliveryPartnerId])
+}
+
+model Complaint {
+  id              String            @id @default(uuid())
+  orderId         String
+  userId          String
+  category        ComplaintCategory
+  description     String
+  status          ComplaintStatus   @default(OPEN)
+  resolutionNotes String?
+  resolvedAt      DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  order           Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+// -------------------------------------------------------------
+// CONFIGURATION & SAFE DEV OTP STORE
+// -------------------------------------------------------------
+
+model PlatformConfig {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model OtpVerification {
+  id          String   @id @default(uuid())
+  phoneNumber String
+  otpHash     String
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  isUsed      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([phoneNumber])
+}

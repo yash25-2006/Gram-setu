@@ -1,0 +1,11 @@
+[
+  {
+    "id": "comp-1111-1111-1111-111111111111",
+    "customerPhone": "9822012345",
+    "orderId": "ord-1111-1111-1111-111111111111",
+    "category": "LATE_DELIVERY",
+    "description": "The delivery took 10 minutes longer than estimated due to village road construction.",
+    "status": "RESOLVED",
+    "resolutionNotes": "Contacted delivery partner and customer. Customer given loyalty credit."
+  }
+]

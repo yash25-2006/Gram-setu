@@ -1,0 +1,22 @@
+[
+  {
+    "key": "PLATFORM_COMMISSION_PERCENT",
+    "value": "10.0",
+    "description": "Default platform commission on food order subtotal"
+  },
+  {
+    "key": "BASE_DELIVERY_FEE",
+    "value": "25.0",
+    "description": "Base delivery fee for rural deliveries up to 5km"
+  },
+  {
+    "key": "PER_KM_DELIVERY_FEE",
+    "value": "5.0",
+    "description": "Additional delivery fee per km beyond base distance"
+  },
+  {
+    "key": "MAX_DELIVERY_RADIUS_KM",
+    "value": "15.0",
+    "description": "Maximum rural delivery service radius in kilometers"
+  }
+]

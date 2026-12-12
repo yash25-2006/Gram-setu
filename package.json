@@ -1,0 +1,35 @@
+{
+  "name": "gram-setu-platform",
+  "version": "1.0.0",
+  "description": "Rural-first food and local delivery platform designed for villages and small towns",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"bgBlue.bold,bgGreen.bold\" \"npm run dev:server\" \"npm run dev:client\"",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "db:generate": "npm --prefix server run db:generate",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:push": "npm --prefix server run db:push",
+    "db:seed": "npm --prefix server run db:seed",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "keywords": [
+    "rural-delivery",
+    "food-delivery",
+    "village-commerce",
+    "hyperlocal",
+    "india-rural-tech"
+  ],
+  "author": "GramSetu Engineering Team",
+  "license": "MIT"
+}

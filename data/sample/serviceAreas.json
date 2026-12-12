@@ -1,0 +1,23 @@
+[
+  {
+    "id": "a1111111-1111-1111-1111-111111111111",
+    "name": "Mulshi Valley Cluster 1",
+    "description": "Covers Bhugaon, Pirangut and Lavale rural belt",
+    "isActive": true,
+    "villageIds": [
+      "2e99519c-f8f6-4c65-b926-188905b4c2a7",
+      "60d184f1-f95d-45d3-ac9e-f1c85a422c8b",
+      "d3a84240-fd7f-435d-899b-b579b29b19c8"
+    ]
+  },
+  {
+    "id": "b2222222-2222-2222-2222-222222222222",
+    "name": "Paud Central Cluster",
+    "description": "Covers Paud & Pirangut rural belt",
+    "isActive": true,
+    "villageIds": [
+      "b597de6f-7e47-40f5-8cfa-e3445bd5a355",
+      "60d184f1-f95d-45d3-ac9e-f1c85a422c8b"
+    ]
+  }
+]

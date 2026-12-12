@@ -1,0 +1,125 @@
+[
+  {
+    "id": "u0000000-0000-0000-0000-000000000001",
+    "phoneNumber": "9999999999",
+    "role": "ADMIN",
+    "preferredLanguage": "EN",
+    "isVerified": true,
+    "fullName": "GramSetu Super Admin",
+    "email": "admin@gramsetu.in"
+  },
+  {
+    "id": "fbdcb664-fddc-48c0-a487-74a3c62639e5",
+    "phoneNumber": "9876543210",
+    "role": "RESTAURANT_OWNER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Suresh Patil",
+    "email": "suresh.patil@gramsetu.in"
+  },
+  {
+    "id": "u2222222-2222-2222-2222-222222222222",
+    "phoneNumber": "9876543211",
+    "role": "RESTAURANT_OWNER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Sunita Tai Gaikwad",
+    "email": "sunita.tiffin@gramsetu.in"
+  },
+  {
+    "id": "u3333333-3333-3333-3333-333333333333",
+    "phoneNumber": "9876543212",
+    "role": "RESTAURANT_OWNER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Dattatray Shinde",
+    "email": "shinde.hotel@gramsetu.in"
+  },
+  {
+    "id": "u4444444-4444-4444-4444-444444444444",
+    "phoneNumber": "9876543219",
+    "role": "RESTAURANT_STAFF",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Ramesh Kadam (Kitchen Chef)",
+    "email": "ramesh.chef@gramsetu.in"
+  },
+  {
+    "id": "u5555555-5555-5555-5555-555555555551",
+    "phoneNumber": "9777001122",
+    "role": "DELIVERY_PARTNER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Kishor Jadhav",
+    "email": "kishor.jadhav@gramsetu.in",
+    "deliveryPartner": {
+      "vehicleType": "MOTORCYCLE",
+      "vehicleNumber": "MH-12-AB-1234",
+      "drivingLicenseNumber": "MH12 20180045231",
+      "isOnline": true,
+      "isApproved": true,
+      "currentServiceAreaId": "a1111111-1111-1111-1111-111111111111",
+      "rating": 4.9,
+      "totalDeliveries": 42
+    }
+  },
+  {
+    "id": "u5555555-5555-5555-5555-555555555552",
+    "phoneNumber": "9777001133",
+    "role": "DELIVERY_PARTNER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Santosh More",
+    "email": "santosh.more@gramsetu.in",
+    "deliveryPartner": {
+      "vehicleType": "SCOOTER",
+      "vehicleNumber": "MH-12-CD-5678",
+      "drivingLicenseNumber": "MH12 20200087412",
+      "isOnline": true,
+      "isApproved": true,
+      "currentServiceAreaId": "b2222222-2222-2222-2222-222222222222",
+      "rating": 4.8,
+      "totalDeliveries": 28
+    }
+  },
+  {
+    "id": "u6666666-6666-6666-6666-666666666661",
+    "phoneNumber": "9822012345",
+    "role": "CUSTOMER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Anand Shinde",
+    "email": "anand.shinde@ruralmail.in",
+    "defaultAddress": {
+      "id": "addr-1111-1111-1111-111111111111",
+      "villageId": "2e99519c-f8f6-4c65-b926-188905b4c2a7",
+      "landmark": "Opposite Maruti Mandir",
+      "directions": "Second house with blue gate behind Zilla Parishad Primary School",
+      "houseIdentifier": "Shinde Niwas / Wada #2",
+      "contactPersonName": "Anand Shinde",
+      "contactPhoneNumber": "9822012345",
+      "isDefault": true,
+      "addressType": "HOME"
+    }
+  },
+  {
+    "id": "u6666666-6666-6666-6666-666666666662",
+    "phoneNumber": "9822099999",
+    "role": "CUSTOMER",
+    "preferredLanguage": "MR",
+    "isVerified": true,
+    "fullName": "Pooja Deshmukh",
+    "email": "pooja.d@ruralmail.in",
+    "defaultAddress": {
+      "id": "addr-2222-2222-2222-222222222222",
+      "villageId": "60d184f1-f95d-45d3-ac9e-f1c85a422c8b",
+      "landmark": "Near Gram Panchayat Bhavan",
+      "directions": "House with green boundary wall next to Hanuman Dairy",
+      "houseIdentifier": "Deshmukh Farmhouse",
+      "contactPersonName": "Pooja Deshmukh",
+      "contactPhoneNumber": "9822099999",
+      "isDefault": true,
+      "addressType": "HOME"
+    }
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2e99519c-f8f6-4c65-b926-188905b4c2a7",
+    "name": "Bhugaon",
+    "localName": "भुगाव",
+    "taluka": "Mulshi",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pincode": "412115",
+    "latitude": 18.5089,
+    "longitude": 73.7438,
+    "isActive": true
+  },
+  {
+    "id": "60d184f1-f95d-45d3-ac9e-f1c85a422c8b",
+    "name": "Pirangut",
+    "localName": "पिरंगुट",
+    "taluka": "Mulshi",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pincode": "412115",
+    "latitude": 18.5132,
+    "longitude": 73.6814,
+    "isActive": true
+  },
+  {
+    "id": "d3a84240-fd7f-435d-899b-b579b29b19c8",
+    "name": "Lavale",
+    "localName": "लवाळे",
+    "taluka": "Mulshi",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pincode": "412115",
+    "latitude": 18.5375,
+    "longitude": 73.7196,
+    "isActive": true
+  },
+  {
+    "id": "b597de6f-7e47-40f5-8cfa-e3445bd5a355",
+    "name": "Paud",
+    "localName": "पौड",
+    "taluka": "Mulshi",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pincode": "412108",
+    "latitude": 18.5342,
+    "longitude": 73.6121,
+    "isActive": true
+  },
+  {
+    "id": "e8888888-8888-8888-8888-888888888888",
+    "name": "Bavdhan Rural",
+    "localName": "बावधन ग्रामीण",
+    "taluka": "Mulshi",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pincode": "411021",
+    "latitude": 18.5196,
+    "longitude": 73.7744,
+    "isActive": true
+  }
+]

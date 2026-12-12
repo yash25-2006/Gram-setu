@@ -1,0 +1,78 @@
+{
+  "RESTAURANT_OWNER": [
+    {
+      "phone": "9876543210",
+      "name": "Suresh Patil",
+      "role": "RESTAURANT_OWNER",
+      "roleType": "RESTAURANT_OWNER",
+      "label": "Suresh Patil",
+      "subLabel": "Owner • Maval Mauli Khanaval",
+      "restaurantName": "Maval Mauli Khanaval"
+    },
+    {
+      "phone": "9876543211",
+      "name": "Sunita Tai Gaikwad",
+      "role": "RESTAURANT_OWNER",
+      "roleType": "RESTAURANT_OWNER",
+      "label": "Sunita Tai Gaikwad",
+      "subLabel": "Owner • Sai Tiffin & Bhojanalay",
+      "restaurantName": "Sai Tiffin & Bhojanalay"
+    },
+    {
+      "phone": "9876543212",
+      "name": "Dattatray Shinde",
+      "role": "RESTAURANT_OWNER",
+      "roleType": "RESTAURANT_OWNER",
+      "label": "Dattatray Shinde",
+      "subLabel": "Owner • Hotel Paud Darbar",
+      "restaurantName": "Hotel Paud Darbar"
+    },
+    {
+      "phone": "9876543219",
+      "name": "Ramesh Kadam",
+      "role": "RESTAURANT_STAFF",
+      "roleType": "RESTAURANT_OWNER",
+      "label": "Ramesh Kadam",
+      "subLabel": "Kitchen Chef / Staff • Maval Mauli",
+      "restaurantName": "Maval Mauli Khanaval"
+    }
+  ],
+  "CUSTOMER": [
+    {
+      "phone": "9822012345",
+      "name": "Anand Shinde",
+      "role": "CUSTOMER",
+      "roleType": "CUSTOMER",
+      "label": "Anand Shinde",
+      "subLabel": "Customer • Bhugaon Village"
+    }
+  ],
+  "DELIVERY_PARTNER": [
+    {
+      "phone": "9777001122",
+      "name": "Kishor Jadhav",
+      "role": "DELIVERY_PARTNER",
+      "roleType": "DELIVERY_PARTNER",
+      "label": "Kishor Jadhav",
+      "subLabel": "Delivery Partner • Mulshi Cluster"
+    },
+    {
+      "phone": "9777001133",
+      "name": "Santosh More",
+      "role": "DELIVERY_PARTNER",
+      "roleType": "DELIVERY_PARTNER",
+      "label": "Santosh More",
+      "subLabel": "Delivery Partner • Paud Cluster"
+    }
+  ],
+  "ADMIN": [
+    {
+      "phone": "9999999999",
+      "name": "GramSetu Super Admin",
+      "role": "ADMIN",
+      "roleType": "ADMIN",
+      "label": "Super Admin",
+      "subLabel": "Operations & Platform Management"
+    }
+  ]
+}

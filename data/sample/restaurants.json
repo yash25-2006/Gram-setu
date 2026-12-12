@@ -1,0 +1,80 @@
+[
+  {
+    "id": "c1111111-1111-1111-1111-111111111111",
+    "name": "Maval Mauli Khanaval",
+    "businessType": "HOME_KITCHEN",
+    "description": "Authentic village home-cooked Jowar Bhakri, Pithla, and fresh Desi Thali",
+    "phone": "9876543210",
+    "ownerPhone": "9876543210",
+    "villageId": "2e99519c-f8f6-4c65-b926-188905b4c2a7",
+    "landmarkAddress": "Near Gram Panchayat Karyalay, Bhugaon Main Chowk",
+    "isOpen": true,
+    "isApproved": true,
+    "commissionPercentage": 10.0,
+    "pureVeg": false,
+    "openingTime": "07:30",
+    "closingTime": "21:30",
+    "rating": 4.9,
+    "totalReviews": 84,
+    "serviceAreas": [
+      {
+        "serviceAreaId": "a1111111-1111-1111-1111-111111111111",
+        "estimatedDeliveryMinutes": 35,
+        "minOrderAmount": 100,
+        "deliveryFeeOverride": 20
+      }
+    ]
+  },
+  {
+    "id": "c2222222-2222-2222-2222-222222222222",
+    "name": "Sai Tiffin & Bhojanalay",
+    "businessType": "TIFFIN_SERVICE",
+    "description": "Daily fresh Gharghuti dabba, seasonal sabzi, hot phulkas & dal tadka",
+    "phone": "9876543211",
+    "ownerPhone": "9876543211",
+    "villageId": "60d184f1-f95d-45d3-ac9e-f1c85a422c8b",
+    "landmarkAddress": "Opposite ST Bus Stop, Pirangut Bazar Road",
+    "isOpen": true,
+    "isApproved": true,
+    "commissionPercentage": 8.0,
+    "pureVeg": true,
+    "openingTime": "08:00",
+    "closingTime": "21:00",
+    "rating": 4.8,
+    "totalReviews": 56,
+    "serviceAreas": [
+      {
+        "serviceAreaId": "a1111111-1111-1111-1111-111111111111",
+        "estimatedDeliveryMinutes": 40,
+        "minOrderAmount": 80,
+        "deliveryFeeOverride": 25
+      }
+    ]
+  },
+  {
+    "id": "c3333333-3333-3333-3333-333333333333",
+    "name": "Hotel Paud Darbar",
+    "businessType": "RESTAURANT",
+    "description": "Famous for Mutton Masala, Vada Pav, and evening Chai-Nashta",
+    "phone": "9876543212",
+    "ownerPhone": "9876543212",
+    "villageId": "b597de6f-7e47-40f5-8cfa-e3445bd5a355",
+    "landmarkAddress": "Paud Bus Depot Corner, Taluka Mulshi",
+    "isOpen": true,
+    "isApproved": true,
+    "commissionPercentage": 12.0,
+    "pureVeg": false,
+    "openingTime": "06:30",
+    "closingTime": "22:30",
+    "rating": 4.7,
+    "totalReviews": 92,
+    "serviceAreas": [
+      {
+        "serviceAreaId": "b2222222-2222-2222-2222-222222222222",
+        "estimatedDeliveryMinutes": 25,
+        "minOrderAmount": 150,
+        "deliveryFeeOverride": 30
+      }
+    ]
+  }
+]
